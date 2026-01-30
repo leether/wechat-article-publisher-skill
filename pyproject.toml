@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wechat-article-publisher"
+version = "2.0.0"
+description = "全自动发布Markdown/HTML文章到微信公众号草稿箱"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Claude Code", email = "claude@anthropic.com"}
+]
+keywords = ["wechat", "公众号", "markdown", "publish", "article"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Text Processing :: Markup",
+]
+dependencies = [
+    "Pillow>=10.0.0",
+    "requests>=2.31.0",
+]
+
+[project.scripts]
+wechat-publish = "scripts.publish_auto:main"
+
+[project.urls]
+Homepage = "https://github.com/leether/wechat-article-publisher-skill"
+Repository = "https://github.com/leether/wechat-article-publisher-skill"
+Issues = "https://github.com/leether/wechat-article-publisher-skill/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["scripts"]
+
+[tool.uv]
+python-preference = "only-system"

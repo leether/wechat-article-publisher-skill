@@ -1,0 +1,4 @@
+#!/bin/bash
+# Skill wrapper - ensures correct Python environment
+SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+"$SKILL_DIR/.venv/bin/python" "$SKILL_DIR/scripts/publish_auto.py" "$@"
